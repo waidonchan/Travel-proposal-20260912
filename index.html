@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1泊2日 女子旅プラン比較</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F1E8;
+    --ink:#22252B;
+    --ink-soft:#5B5E66;
+    --line:#C9C2AE;
+    --navy:#1E2A44;
+    --usj-accent:#C0392B;
+    --hida-accent:#8A5A32;
+    --reso-accent:#1F6E8C;
+    --local-accent:#8E4585;
+    --stamp:#B5482C;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:radial-gradient(circle at 1px 1px, rgba(0,0,0,0.035) 1px, transparent 0);
+    background-size:22px 22px;
+    color:var(--ink);
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:36px 20px 80px;}
+
+  .hero{text-align:center;padding:18px 0 30px;border-bottom:2px solid var(--ink);margin-bottom:34px;}
+  .hero .eyebrow{font-size:12px;letter-spacing:.28em;color:var(--ink-soft);font-weight:700;}
+  .hero h1{font-family:'Shippori Mincho', serif;font-weight:800;font-size:clamp(28px,6vw,42px);margin:10px 0 14px;letter-spacing:.04em;}
+  .hero .conditions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:13px;}
+  .pill{border:1px solid var(--ink);border-radius:999px;padding:5px 14px;background:#fff;white-space:nowrap;}
+
+  .board{background:var(--navy);color:#F2EFE6;border-radius:6px;padding:20px 18px 10px;margin-bottom:40px;box-shadow:0 10px 26px rgba(30,42,68,0.25);}
+  .board h2{font-family:'Shippori Mincho',serif;font-size:15px;letter-spacing:.18em;margin:0 0 14px;color:#E7B4A6;font-weight:700;}
+  .board-row{display:grid;grid-template-columns:1.3fr .8fr 1.2fr 1fr;gap:8px;padding:11px 4px;border-top:1px dashed rgba(255,255,255,0.18);font-size:12.5px;align-items:center;}
+  .board-row.head{border-top:none;font-size:11px;letter-spacing:.1em;color:#A9B0C0;font-weight:700;}
+  .board-row .dest{font-weight:700;font-family:'Shippori Mincho',serif;font-size:14.5px;}
+  .board-row .mono{font-variant-numeric:tabular-nums;color:#F2EFE6;}
+  .tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:3px;font-weight:700;letter-spacing:.05em;}
+  .tag.usj{background:var(--usj-accent);color:#fff;}
+  .tag.hida{background:var(--hida-accent);color:#fff;}
+  .tag.reso{background:var(--reso-accent);color:#fff;}
+  .tag.local{background:var(--local-accent);color:#fff;}
+
+  .ticket{position:relative;background:#fff;border:1.5px solid var(--ink);border-radius:10px;margin-bottom:46px;overflow:hidden;}
+  .ticket-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 26px 18px;}
+  .ticket-head .route{font-family:'Shippori Mincho',serif;font-weight:800;font-size:clamp(21px,4vw,27px);letter-spacing:.03em;}
+  .ticket-head .catch{font-size:13.5px;color:var(--ink-soft);margin-top:6px;}
+  .stub-no{font-size:11px;color:var(--ink-soft);text-align:right;line-height:1.6;}
+  .stub-no b{display:block;font-size:22px;color:var(--ink);font-family:'Shippori Mincho',serif;}
+
+  .perforation{position:relative;border-top:2px dashed var(--line);}
+  .perforation::before,.perforation::after{content:"";position:absolute;top:-11px;width:22px;height:22px;background:var(--paper);border-radius:50%;border:1.5px solid var(--ink);}
+  .perforation::before{left:-11px;}
+  .perforation::after{right:-11px;}
+
+  .ticket-body{padding:24px 26px 26px;}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+  .badge{font-size:12px;padding:4px 12px;border-radius:999px;font-weight:700;border:1px solid currentColor;}
+  .usj .badge, .usj .stub-no b, .usj .route{color:var(--usj-accent);}
+  .hida .badge, .hida .stub-no b, .hida .route{color:var(--hida-accent);}
+  .reso .badge, .reso .stub-no b, .reso .route{color:var(--reso-accent);}
+  .local .badge, .local .stub-no b, .local .route{color:var(--local-accent);}
+
+  .access-line{font-size:13px;color:var(--ink-soft);margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #EAE4D4;}
+
+  .day-title{font-family:'Shippori Mincho',serif;font-weight:700;font-size:15px;margin:18px 0 10px;display:flex;align-items:center;gap:8px;}
+  .day-title span.dot{width:8px;height:8px;border-radius:50%;background:var(--ink);}
+  .usj .day-title span.dot{background:var(--usj-accent);}
+  .hida .day-title span.dot{background:var(--hida-accent);}
+  .reso .day-title span.dot{background:var(--reso-accent);}
+  .local .day-title span.dot{background:var(--local-accent);}
+
+  .timeline{list-style:none;margin:0 0 4px;padding:0;}
+  .timeline li{display:grid;grid-template-columns:64px 1fr;gap:14px;font-size:13.5px;padding:6px 0;line-height:1.55;}
+  .timeline li .t{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);}
+
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;background:#FBF9F3;border:1px solid #EAE4D4;border-radius:8px;padding:16px 18px;font-size:12.5px;}
+  .facts .k{color:var(--ink-soft);font-weight:700;margin-bottom:3px;}
+  .note{margin-top:14px;font-size:12.5px;color:var(--ink-soft);padding:12px 14px;border-left:3px solid var(--line);background:#FBF9F3;}
+  .usj .note{border-color:var(--usj-accent);}
+  .hida .note{border-color:var(--hida-accent);}
+  .reso .note{border-color:var(--reso-accent);}
+  .local .note{border-color:var(--local-accent);}
+
+  .skipped{background:#fff;border:1.5px dashed var(--line);border-radius:10px;padding:20px 24px;margin-bottom:44px;}
+  .skipped h3{font-family:'Shippori Mincho',serif;font-size:16px;margin:0 0 8px;display:flex;align-items:center;gap:10px;}
+  .stamp-mark{display:inline-block;font-size:11px;color:var(--stamp);border:1.5px solid var(--stamp);border-radius:5px;padding:1px 8px;transform:rotate(-4deg);font-weight:700;letter-spacing:.05em;}
+  .skipped p{font-size:13px;color:var(--ink-soft);margin:0;line-height:1.7;}
+
+  .footer-note{background:var(--navy);color:#EDEAE0;border-radius:8px;padding:22px 24px;}
+  .footer-note h3{font-family:'Shippori Mincho',serif;font-size:15px;margin:0 0 12px;color:#E7B4A6;}
+  .footer-note ul{margin:0;padding-left:18px;font-size:13px;line-height:1.85;}
+  .footer-note li{margin-bottom:4px;}
+
+  @media (max-width:600px){
+    .ticket-head{flex-direction:column;}
+    .stub-no{text-align:left;}
+    .board-row{grid-template-columns:1.1fr .8fr 1fr .9fr;font-size:11px;}
+    .facts{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">GIRLS TRIP PROPOSAL</div>
+    <h1>1泊2日 女子旅プラン、選んでください</h1>
+    <div class="conditions">
+      <span class="pill">📅 9/12(土)〜9/13(日)</span>
+      <span class="pill">🚉 13:00 名古屋駅集合</span>
+      <span class="pill">🙆‍♀️ 福井組は現地合流もOK</span>
+      <span class="pill">🕔 2日目は17:00までに名古屋着でOK</span>
+    </div>
+  </div>
+
+  <div class="board">
+    <h2>4つの候補 ｜ ひとめで比較</h2>
+    <div class="board-row head"><div>行き先</div><div>移動時間</div><div>雰囲気</div><div>予算目安/人</div></div>
+    <div class="board-row"><div class="dest">USJ<br><span class="tag usj">はしゃぐ</span></div><div class="mono">約1.5h</div><div>非日常・アトラクション三昧</div><div class="mono">約30,000円</div></div>
+    <div class="board-row"><div class="dest">飛騨高山<br><span class="tag hida">歩く</span></div><div class="mono">約2.5h</div><div>古い町並み・食べ歩き・温泉</div><div class="mono">約35,000円</div></div>
+    <div class="board-row"><div class="dest">リゾナーレ熱海<br><span class="tag reso">整う</span></div><div class="mono">約1.5h</div><div>広々リゾートで海を見てゆったり</div><div class="mono">約45,000円</div></div>
+    <div class="board-row"><div class="dest">名古屋めぐり<br><span class="tag local">ゆるむ</span></div><div class="mono">移動なし</div><div>遠出ゼロ、地元グルメ＆水族館</div><div class="mono">約15,000円</div></div>
+  </div>
+
+  <!-- ============ USJ ============ -->
+  <div class="ticket usj">
+    <div class="ticket-head">
+      <div><div class="route">名古屋 → USJ</div><div class="catch">非日常にどっぷり浸かる、はしゃぎたい派の1泊2日</div></div>
+      <div class="stub-no">PLAN<b>01</b>USJ</div>
+    </div>
+    <div class="perforation"></div>
+    <div class="ticket-body">
+      <div class="badge-row"><span class="badge">新幹線で約1.5h</span><span class="badge">乗り換え2〜3回</span><span class="badge">土日は混雑必至</span></div>
+      <div class="access-line">名古屋駅→(新幹線)→新大阪→(JR在来線)→ユニバーサルシティ駅　※近鉄利用なら安く約3h</div>
+
+      <div class="day-title"><span class="dot"></span>1日目（9/12・土）</div>
+      <ul class="timeline">
+        <li><span class="t">13:00</span><span>名古屋駅集合、新幹線で出発</span></li>
+        <li><span class="t">14:50</span><span>ユニバーサルシティ駅着、身軽に荷物だけホテルへ先に預ける</span></li>
+        <li><span class="t">15:00</span><span>パーク入場、アトラクション周遊</span></li>
+        <li><span class="t">〜20:00</span><span>ナイトショー鑑賞まで満喫</span></li>
+        <li><span class="t">20:30</span><span>周辺ホテルへチェックイン、夕食</span></li>
+      </ul>
+
+      <div class="day-title"><span class="dot"></span>2日目（9/13・日）</div>
+      <ul class="timeline">
+        <li><span class="t">9:00</span><span>朝食後、再入園（前日回れなかった分・グッズ購入）</span></li>
+        <li><span class="t">14:00</span><span>パーク退出、新大阪へ（17時解散に合わせて丸1日たっぷり遊べます）</span></li>
+        <li><span class="t">14:30</span><span>新大阪発</span></li>
+        <li><span class="t">16:00</span><span>名古屋駅着、解散</span></li>
+      </ul>
+
+      <div class="facts">
+        <div><div class="k">交通費目安</div>往復 約7,000円</div>
+        <div><div class="k">チケット目安</div>1DAY 9,400円〜（変動制）</div>
+        <div><div class="k">宿泊目安</div>周辺ホテル 8,000〜15,000円/人</div>
+        <div><div class="k">向いている人</div>とにかくテンション上げたい・写真撮りたい人</div>
+      </div>
+      <div class="note">⚠ 日付指定券は先に売り切れることがあります。土日のため入園券・ホテルとも今のうちの予約が安心です。</div>
+    </div>
+  </div>
+
+  <!-- ============ 飛騨高山 ============ -->
+  <div class="ticket hida">
+    <div class="ticket-head">
+      <div><div class="route">名古屋 → 飛騨高山</div><div class="catch">古い町並みと温泉で、リベンジをしっとり果たす旅</div></div>
+      <div class="stub-no">PLAN<b>02</b>HIDA</div>
+    </div>
+    <div class="perforation"></div>
+    <div class="ticket-body">
+      <div class="badge-row"><span class="badge">特急ひだで約2.5h</span><span class="badge">乗り換えなし</span><span class="badge">温泉旅館で1泊</span></div>
+      <div class="access-line">名古屋駅→(特急ひだ・指定席)→高山駅　直通・乗り換えなしで移動が楽</div>
+
+      <div class="day-title"><span class="dot"></span>1日目（9/12・土）</div>
+      <ul class="timeline">
+        <li><span class="t">13:00</span><span>名古屋駅集合、特急ひだで出発</span></li>
+        <li><span class="t">15:30</span><span>高山駅着</span></li>
+        <li><span class="t">15:40</span><span>古い町並みを散策・食べ歩き（みたらし団子、飛騨牛串）</span></li>
+        <li><span class="t">17:00</span><span>旅館チェックイン、温泉でゆっくり</span></li>
+        <li><span class="t">18:30</span><span>夕食（飛騨牛など郷土料理）</span></li>
+      </ul>
+
+      <div class="day-title"><span class="dot"></span>2日目（9/13・日）</div>
+      <ul class="timeline">
+        <li><span class="t">8:00</span><span>朝食</span></li>
+        <li><span class="t">9:00</span><span>宮川朝市を散策</span></li>
+        <li><span class="t">11:00</span><span>高山陣屋・さんまち通りをじっくり観光</span></li>
+        <li><span class="t">13:00</span><span>昼食（飛騨牛丼など）</span></li>
+        <li><span class="t">14:48</span><span>高山駅発</span></li>
+        <li><span class="t">17:13</span><span>名古屋駅着、解散</span></li>
+      </ul>
+
+      <div class="facts">
+        <div><div class="k">交通費目安</div>往復 約12,000円</div>
+        <div><div class="k">宿泊目安</div>温泉旅館 12,000〜20,000円/人</div>
+        <div><div class="k">町並みの店</div>17時頃閉店が多いので到着後すぐ散策がおすすめ</div>
+        <div><div class="k">向いている人</div>のんびり歩いて食べて、写真も残したい人</div>
+      </div>
+      <div class="note">⚠ 特急ひだの指定席は土日埋まりやすいので早めの予約を。9月は残暑＆にわか雨の可能性もあり、折りたたみ傘があると安心です。</div>
+    </div>
+  </div>
+
+  <!-- ============ リゾナーレ熱海 ============ -->
+  <div class="ticket reso">
+    <div class="ticket-head">
+      <div><div class="route">名古屋 → リゾナーレ熱海</div><div class="catch">海を見下ろす広々リゾートで、予定を詰め込まずに過ごす旅</div></div>
+      <div class="stub-no">PLAN<b>03</b>ATAMI</div>
+    </div>
+    <div class="perforation"></div>
+    <div class="ticket-body">
+      <div class="badge-row"><span class="badge">新幹線ひかりで約1.5h</span><span class="badge">熱海駅から送迎バスあり</span><span class="badge">星野リゾート「リゾナーレ」</span></div>
+      <div class="access-line">名古屋駅→(新幹線ひかり)→熱海駅→(無料送迎バス約20分／タクシー約10分)→リゾナーレ熱海　山の上に建つ、全室オーシャンビューの広々リゾート</div>
+
+      <div class="day-title"><span class="dot"></span>1日目（9/12・土）</div>
+      <ul class="timeline">
+        <li><span class="t">13:00</span><span>名古屋駅集合、ひかりで出発</span></li>
+        <li><span class="t">14:45</span><span>熱海駅着、フロントに荷物を預けて熱海仲見世商店街を散策</span></li>
+        <li><span class="t">15:00</span><span>送迎バスでホテルへ、チェックイン</span></li>
+        <li><span class="t">15:30</span><span>プール・クライミングウォールなど館内アクティビティ、温泉</span></li>
+        <li><span class="t">18:00</span><span>夕食（会席 or 海鮮ビュッフェ、要事前予約）</span></li>
+      </ul>
+
+      <div class="day-title"><span class="dot"></span>2日目（9/13・日）</div>
+      <ul class="timeline">
+        <li><span class="t">起床自由</span><span>朝風呂でのんびり</span></li>
+        <li><span class="t">10:00</span><span>朝食（ビュッフェ）</span></li>
+        <li><span class="t">11:00</span><span>部屋やラウンジで自由時間</span></li>
+        <li><span class="t">12:00</span><span>チェックアウト（荷物はロビーで預かり可）</span></li>
+        <li><span class="t">12:20</span><span>送迎バスで熱海駅へ</span></li>
+        <li><span class="t">13:00</span><span>熱海銀座商店街を散策（熱海プリンなど）</span></li>
+        <li><span class="t">14:20</span><span>熱海駅発</span></li>
+        <li><span class="t">15:40</span><span>名古屋駅着、解散</span></li>
+      </ul>
+
+      <div class="facts">
+        <div><div class="k">交通費目安</div>往復 約16,000円</div>
+        <div><div class="k">宿泊目安</div>1泊2食付 30,000〜40,000円/人</div>
+        <div><div class="k">部屋の特徴</div>全室オーシャンビューで広め、プール・クライミングウォールなど館内充実</div>
+        <div><div class="k">向いている人</div>移動やアクティビティより「広い場所でぼーっとする」を優先したい人</div>
+      </div>
+      <div class="note">⚠ 送迎バスは本数が限られるので時刻表を事前確認しておくと安心。人気の宿のため部屋タイプは早めに埋まりがちです。</div>
+    </div>
+  </div>
+
+  <!-- ============ 名古屋めぐり ============ -->
+  <div class="ticket local">
+    <div class="ticket-head">
+      <div><div class="route">名古屋 めぐり</div><div class="catch">遠出ゼロ、地元の友人が案内する名古屋再発見の旅</div></div>
+      <div class="stub-no">PLAN<b>04</b>NAGOYA</div>
+    </div>
+    <div class="perforation"></div>
+    <div class="ticket-body">
+      <div class="badge-row"><span class="badge">移動なし・身軽</span><span class="badge">予算いちばん抑えめ</span><span class="badge">水族館あり</span></div>
+      <div class="access-line">全行程 名古屋市内のみ移動、地下鉄・徒歩でまわれる範囲　※水族館は美ら海の代わりの「生き物見たい欲」を満たす立ち寄り先</div>
+
+      <div class="day-title"><span class="dot"></span>1日目（9/12・土）</div>
+      <ul class="timeline">
+        <li><span class="t">13:00</span><span>名古屋駅または栄に集合</span></li>
+        <li><span class="t">13:30</span><span>大須商店街を散策・食べ歩き</span></li>
+        <li><span class="t">15:30</span><span>覚王山 or 有松の古い町並みでカフェ巡り</span></li>
+        <li><span class="t">17:00</span><span>栄・伏見エリアのホテルにチェックイン</span></li>
+        <li><span class="t">18:30</span><span>名古屋めし（ひつまぶし・味噌カツなど）で乾杯</span></li>
+      </ul>
+
+      <div class="day-title"><span class="dot"></span>2日目（9/13・日）</div>
+      <ul class="timeline">
+        <li><span class="t">10:00</span><span>チェックアウト、名古屋港水族館へ</span></li>
+        <li><span class="t">10:30</span><span>水族館観覧（イルカ・シャチ・ペンギンなど）</span></li>
+        <li><span class="t">13:00</span><span>金城ふ頭周辺でランチ</span></li>
+        <li><span class="t">14:30</span><span>名古屋城 or 熱田神宮を参拝</span></li>
+        <li><span class="t">16:30</span><span>名古屋駅周辺（オアシス21など）で解散</span></li>
+      </ul>
+
+      <div class="facts">
+        <div><div class="k">交通費目安</div>地下鉄1日券などで1,000円前後</div>
+        <div><div class="k">宿泊目安</div>市内ホテル 7,000〜12,000円/人</div>
+        <div><div class="k">水族館</div>名古屋港水族館 入館料 2,000円台</div>
+        <div><div class="k">向いている人</div>移動負担をとにかく減らして、たくさん喋る時間を優先したい人</div>
+      </div>
+      <div class="note">💡 移動がほぼないので、雨天でも安心。ホテルのグレードを上げても他プランより総額は抑えやすいのが強みです。</div>
+    </div>
+  </div>
+
+  <!-- ============ 沖縄（見送り） ============ -->
+  <div class="skipped">
+    <h3>沖縄・美ら海水族館 <span class="stamp-mark">今回は見送り案</span></h3>
+    <p>
+      13時名古屋集合だと、空港移動＋搭乗で沖縄到着は夕方以降になり、1泊2日では現地でゆっくりできる時間がほとんど取れません。今回は「名古屋めぐり」案の名古屋港水族館で生き物欲を満たしつつ、沖縄は2泊3日にできるタイミングで改めて企画するのがおすすめです。
+    </p>
+  </div>
+
+  <div class="footer-note">
+    <h3>予約・準備まわりのメモ</h3>
+    <ul>
+      <li>9/12・13は土日。人気の週末枠のため、決まったら早めに交通機関＆宿を確保するのが安心です。</li>
+      <li>9月はまだ残暑や台風・にわか雨の可能性がある時期。屋外散策メインの高山・名古屋めぐりは雨天プランB（屋内観光への切り替え）も一応頭に入れておくと安心です。</li>
+      <li>福井組の2人は時間に余裕があるとのことなので、名古屋発の時間・ルートに合わせて現地または名古屋駅で合流する形でOKです。</li>
+      <li>プランが決まり次第、実際の交通機関・宿の空き状況を確認して確定スケジュールを組みます。</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>
